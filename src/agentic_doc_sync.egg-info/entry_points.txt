@@ -1,0 +1,2 @@
+[console_scripts]
+agentic-doc-sync = agentic_doc_sync.cli:main

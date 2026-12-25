@@ -1,0 +1,9 @@
+{
+  "description": "Deterministic safeguards before a stage changes or implementation begins",
+  "checks": [
+    "requirements.md exists and contains no unresolved business assumptions",
+    "traceability.md contains an entry for every requirement",
+    "generated output contains no credential-like values",
+    "production implementation is absent before architecture approval"
+  ]
+}

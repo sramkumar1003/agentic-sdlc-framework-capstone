@@ -1,0 +1,10 @@
+[atlassian]
+base_url = "https://epam-team-sckb9y2d.atlassian.net"
+email = "ramkumarsubramaniya_raja@epam.com"
+
+[jira]
+project_key = "CS"
+label = "copilot_story"
+
+[confluence]
+space_key = "~712020eca1a8bb85c947c58d27fe4fc2d59f36"

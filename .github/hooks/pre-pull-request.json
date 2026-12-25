@@ -1,0 +1,10 @@
+{
+  "description": "Deterministic checks required before pull-request creation",
+  "checks": [
+    "unit and integration tests have passed",
+    "documentation verification has passed",
+    "code-review findings are resolved or explicitly accepted",
+    "required PR summary and checklist sections are present",
+    "human approval for pull-request creation is recorded"
+  ]
+}
