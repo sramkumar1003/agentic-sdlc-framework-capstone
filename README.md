@@ -16,6 +16,16 @@ This repository contains a Python application that synchronizes Jira stories lab
 - `doc-sync.toml` - Non-secret Atlassian and project configuration
 - `.github/workflows/doc-sync.yml` - Push-triggered report PR and post-merge Confluence publication
 
+## Custom agents
+
+- `requirements.agent.md` - Collaboratively discovers and records approved requirements
+- `architect.agent.md` - Produces architecture proposals from approved requirements
+- `implementation-planner.agent.md` - Converts approved architecture into dependency-ordered tasks
+- `implementation.agent.md` - Implements approved, dependency-ordered plan tasks
+- `verification.agent.md` - Runs tests and verifies behavior and documentation
+- `reviewer.agent.md` - Reviews correctness, security, errors, tests, clarity, DRY, and dependencies
+- `pr-coordinator.agent.md` - Prepares approved PR evidence and human-review checklists
+
 ## Run locally
 
 Requires Python 3.11 or later. Store the Atlassian API token in the `ATLASSIAN_API_TOKEN` environment variable; do not put it in `doc-sync.toml` or commit it.
@@ -50,10 +60,10 @@ The API token must have Jira browse and Confluence page read/create/update permi
 
 ## GitHub Actions setup
 
-The workflow runs on pushes to all branches, generates a report, and opens a pull request only after the `doc-sync-pr-approval` environment gate is approved. Configure that GitHub environment with required reviewers before enabling the workflow; without required reviewers the environment is not a human gate. On merge of a generated `docs-sync/` PR, the workflow publishes the Jira pages to Confluence.
+The workflow runs on pushes to all branches, generates a report, and automatically opens a pull request on a unique `feature/docs-sync-<run-id>-<attempt>` branch when the report changes. No environment approval is required to create the report PR; human review and merge are still required before the workflow publishes Jira pages to Confluence.
 
 Add the `ATLASSIAN_API_TOKEN` repository secret. Allow GitHub Actions to create pull requests and grant the workflow the permissions declared in the YAML. No token is stored in this repository.
 
 ## Current stage
 
-Requirements, architecture, and design review are approved. Implementation is in progress; pull requests and merges remain subject to the configured human approval gate.
+Requirements, architecture, and design review are approved. Implementation is in progress; report pull requests are created automatically when generated output changes, and human review is required before merge.

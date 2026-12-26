@@ -36,6 +36,7 @@ Approved; implementation is in progress. Requirements marked **Deferred** remain
 | FR-026 | If Description has an explicit `Acceptance Criteria` heading, extract its content until the next heading; otherwise preserve the full Description and mark Acceptance Criteria `Not Found`. | Confirmed | SRC-026 |
 | FR-027 | Update only the Confluence section bounded by `<!-- DOC-SYNC:BEGIN -->` and `<!-- DOC-SYNC:END -->`; do not change pages missing exactly one ordered pair of markers. | Confirmed | SRC-027 |
 | FR-028 | Create a report pull request first; publish Confluence pages only after a human merges that generated PR. | Confirmed | SRC-028 |
+| FR-029 | When a push changes the generated report, automatically create a new uniquely named `feature/` branch and report pull request without a pre-creation environment approval; human review and merge remain required before Confluence publication. | Confirmed | SRC-029 |
 
 ## Non-Functional Requirements
 
@@ -80,6 +81,7 @@ Approved; implementation is in progress. Requirements marked **Deferred** remain
 | SRC-026 | Acceptance criteria are within Description under an explicit heading; do not infer criteria when no heading exists |
 | SRC-027 | Managed Confluence section markers: `<!-- DOC-SYNC:BEGIN -->` and `<!-- DOC-SYNC:END -->`; preserve all content outside the marker pair and refuse update if markers are absent or malformed |
 | SRC-028 | Delivery order: report PR on push; update Confluence only after generated PR is merged |
+| SRC-029 | Automatically create a report PR on a unique `feature/` branch when report output changes; no environment approval before PR creation, but review and merge remain required |
 
 ## Acceptance Criteria
 
@@ -93,6 +95,6 @@ Approved; implementation is in progress. Requirements marked **Deferred** remain
 - The Jira issue search is restricted to project `CS` and label `copilot_story`.
 - Acceptance criteria are extracted only from an explicit `Acceptance Criteria` section in Description.
 - Existing Confluence pages are updated only inside the approved marker pair; pages without exactly one ordered pair are left unchanged and reported as requiring setup.
-- A GitHub Actions environment approval is required before creating a report PR; Confluence publication runs only after a generated report PR is merged.
+- When a push changes the report, GitHub Actions automatically creates a uniquely named `feature/` report branch and PR without an environment approval; Confluence publication runs only after a human merges the generated PR.
 - Tests cover successful synchronization, missing Jira fields, missing pages, API failures, and empty repositories.
 - Transient reads/updates retry up to three attempts with backoff; page-creation POSTs are not retried automatically to avoid duplicate pages.

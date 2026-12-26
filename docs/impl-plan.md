@@ -18,9 +18,10 @@ Implementation in progress. Requirements, design review, and implementation were
 | 8 | Implement GitHub pull-request adapter | Task 7 | Partial |
 | 9 | Implement push trigger adapter | Task 8 | Partial |
 | 10 | Add unit and integration tests | Tasks 5-9 | In progress |
-| 11 | Add repository instructions, prompts, agents, skills, and hooks | Task 1 | Partial |
+| 11 | Add repository instructions, prompts, agents, skills, and hooks | Task 1 | Done |
 | 12 | Run code review and verification | Tasks 10-11 | In progress |
-| 13 | Prepare pull request with required description and checklist | Task 12 | Human approval required |
+| 13 | Prepare implementation-planner and PR-coordinator agent roles | Task 11 | Done |
+| 14 | Prepare pull request with required description and checklist | Task 12 | Human approval required |
 
 ## Implementation Evidence
 
@@ -31,4 +32,4 @@ Implementation in progress. Requirements, design review, and implementation were
 - Project-wide orchestration returns a traceability report and reports completed issue keys if a page fails.
 - Transient GET/PUT errors retry up to three times (four attempts total); authentication errors fail immediately; POST page creation is not automatically retried to avoid duplicates.
 - GitHub Actions workflow generates a report PR on push and publishes to Confluence after merge.
-- GitHub environment protection, repository secret, and Actions permission settings must be configured before enabling live runs.
+- The repository secret and Actions permission settings must be configured before enabling live runs; report PR creation is automatic when the generated report changes, while merge remains subject to human review.

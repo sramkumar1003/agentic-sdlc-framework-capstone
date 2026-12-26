@@ -39,7 +39,7 @@ Confluence Connector: create/update managed sections
 | Jira connector | Authenticates to Atlassian Cloud and retrieves configured issue data |
 | Confluence connector | Finds, creates, or updates pages by Jira issue key |
 | Renderer | Generates deterministic Markdown and managed Confluence sections |
-| GitHub PR adapter | Creates a pull request containing the generated report after environment approval |
+| GitHub PR adapter | Automatically creates a uniquely named branch and pull request when the generated report changes |
 | Post-merge publisher | Updates Confluence only after a generated report PR has been merged |
 | Traceability module | Builds Jira requirement-to-documentation traceability |
 | Validation hooks | Reject unsafe output, missing required metadata, and secret leakage |
@@ -58,7 +58,7 @@ Confluence Connector: create/update managed sections
 1. A push activates the GitHub Actions report workflow.
 2. The Jira connector retrieves issues selected by project and label.
 3. The renderer produces a deterministic traceability report.
-4. A configured GitHub environment reviewer approves PR creation.
+4. GitHub Actions creates a uniquely named `feature/docs-sync-<run-id>-<attempt>` branch and report PR without a pre-creation environment approval.
 5. The report PR targets `main`; a human reviews and merges it.
 6. Only a merged generated report PR triggers Confluence create/update.
 7. Page updates preserve content outside the approved managed-section markers.

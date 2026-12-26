@@ -20,4 +20,5 @@
 | FR-027 Preserve content outside the approved managed markers | Confluence connector | Marker-validated page update | Marker preservation and refusal tests |
 | FR-020 GitHub Actions push trigger | GitHub workflow | Push trigger for all branches | Workflow inspection and CI run |
 | FR-028 Publish Confluence only after PR merge | GitHub workflow | Post-merge publishing job | Workflow condition review |
+| FR-029 Automatically create a report PR when output changes | GitHub workflow | Unique `feature/docs-sync-` branch and PR on changed report | Workflow inspection and CI run |
 | NFR-001 Secret exclusion | Validation layer | Redaction/secret guard | Secret-leak test |
